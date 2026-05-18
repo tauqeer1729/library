@@ -1,32 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>library</title>
-    <link rel="stylesheet" href="style.css">
-
-</head>
-<body>
-
-
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <div class="main">
-    <button command="show-modal" commandfor="my-dialog">New Book</button>
-    <dialog id="my-dialog">
-        <form action="">
-            <label for="title">title:</label>
-            <input type="text" id="title">
-            <br>
-            <label for="author">author</label>
-            <input type="text" id="author">
-            <br>
-            <label for="pages">no of pages:</label>
-            <input type="number" id="pages">
-        </form>
-        <button commandfor="my-dialog" command="close">close</button>
-    </dialog>
+      <button command="show-modal" commandfor="my-dialog">New Book</button>
+      <dialog id="my-dialog">
+        <form method="post" method="dialog">
+          <label for="title">title:</label>
+          <input type="text" name="title" id="title" />
+          <br />
+          <label for="author">author</label>
+          <input type="text" name="author" id="author" />
+          <br />
+          <label for="pages">no of pages:</label>
+          <input type="number" name="pages" id="pages" />
 
-</div>
+          <button>close</button>
+
+          <input type="submit" formmethod="dialog" id="submit" />
+        </form>
+      </dialog>
+    </div>
     <script src="script.js"></script>
-</body>
+  </body>
 </html>

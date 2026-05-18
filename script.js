@@ -1,48 +1,68 @@
-
 // Object.setPrototypeOf(Player.prototype, personalbar.prototype)
+const dialog = document.getElementById("my-dialog");
+const openButton = document.querySelector(".main + button");
+const declineButton = document.getElementById("decline");
+const acceptButton = document.getElementById("accept");
+const myLibrary = [];
+const formEle = document.querySelector("form");
 
-const myLibrary=[];
+formEle.addEventListener("submit", getValues);
 
-function Book(title, author, pages, haveRead){
-  this.title=title;
-  this.author=author;
-  this.pages=pages;
-  this.haveRead=haveRead;
-  this.id=crypto.randomUUID();
+function getValues(event) {
+  let formData = {
+    title: this.title.value,
+    author: this.author.value,
+    pages: this.pages.value,
+    haveRead: "no",
+  };
+  addBookToLibrary(
+    formData.title,
+    formData.author,
+    formData.pages,
+    formData.haveRead,
+  );
+  console.log(myLibrary);
+  // console.log(this.title.value);
+  dialog.close();
+  event.preventDefault();
 }
 
-function addBookToLibrary(title, author, pages, haveRead){
-  let book=new Book(title, author, pages, haveRead);
-  myLibrary.push(book)
+function Book(title, author, pages, haveRead) {
+  this.title = title;
+  this.author = author;
+  this.pages = pages;
+  this.haveRead = haveRead;
+  this.id = crypto.randomUUID();
 }
-const main=document.querySelector('.main');
 
-function displayBooks(){
-  const table=document.createElement('table');
-  table.innerHTML=`<tr>
+function addBookToLibrary(title, author, pages, haveRead) {
+  let book = new Book(title, author, pages, haveRead);
+  myLibrary.push(book);
+  displayBooks();
+}
+const main = document.querySelector(".main");
+
+const table = document.createElement("table");
+table.innerHTML = `<tr>
         <th>title</th>
         <th>author</th>
         <th>pages</th>
         <th>haveRead</th>
       </tr>`;
-  for(let i=0;i<myLibrary.length;i++){
-    table.innerHTML+=`<tr>
-      <td> ${myLibrary[i]["title"]} </td>
-      <td> ${myLibrary[i]["author"]} </td>
-      <td> ${myLibrary[i]["pages"]} </td>
-      <td> ${myLibrary[i]["haveRead"]} </td>
-     </tr>`
-  }
-  main.appendChild(table)
+function displayBooks() {
+  let last = myLibrary.length - 1;
+  table.innerHTML += `<tr>
+      <td> ${myLibrary[last]["title"]} </td>
+      <td> ${myLibrary[last]["author"]} </td>
+      <td> ${myLibrary[last]["pages"]} </td>
+      <td> ${myLibrary[last]["haveRead"]} </td>
+     </tr>`;
+
+  main.appendChild(table);
 }
 
-
-
-
 addBookToLibrary("history of phil", "will", "20", "no");
-addBookToLibrary("history of phil2", "hill", "40", "yes");
-
-displayBooks()
-
+addBookToLibrary("history of phil2", "hill", "30", "yes");
+addBookToLibrary("you can win", "shiv khera", 400, "no");
 
 console.log(myLibrary[1]["title"]);
