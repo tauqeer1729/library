@@ -113,7 +113,7 @@ function BookHtml(book) {
       <td> ${book.title} </td>
       <td data-id=${book.id}> ${book.author} </td>
       <td> ${book.pages} </td>
-      <td> <button class="toggle"> ${book.haveRead} </button></td>
+      <td> <button class="toggle" data-id=${book.id}> ${book.haveRead} </button></td>
       <td> <button class="dlt" data-id=${book.id}>delete</button> </td>
      </tr>`;
 }
@@ -157,15 +157,32 @@ buttons.forEach((btn) => {
 // dltBookById(myLibrary[0].id);
 // dltBookById(myLibrary[0].id);
 
+function FindBookById(id) {
+  for (let i = 0; i < myLibrary.length; i++) {
+    if (id === myLibrary[i].id) {
+      return myLibrary[i];
+    }
+  }
+}
+
 const readButtons = document.querySelectorAll(".toggle");
 console.log(readButtons);
 readButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    btn.innerHTML = btn.innerHTML == "yes" ? "not" : "yes";
-    btn.innerHTML == "read"
-      ? btn.classList.add("read")
-      : btn.classList.remove("read");
+  btn.addEventListener("click", (e) => {
+    const id = e.target.dataset.id;
+    const book = FindBookById(id);
+    // console.log(book);
+    book.toggleRead.bind(book)();
+    btn.innerHTML = book.haveRead;
+    // btn.innerHTML = btn.innerHTML == "yes" ? "not" : "yes";
+    // btn.innerHTML == "read"
+    //   ? btn.classList.add("read")
+    //   : btn.classList.remove("read");
   });
 });
 
-console.log(myLibrary);
+Book.prototype.toggleRead = function () {
+  // console.log(`toggle read status of ${this.title}`);
+  const currStatus = this.haveRead;
+  this.haveRead = currStatus == "yes" ? "not" : "yes";
+};
