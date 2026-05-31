@@ -1,8 +1,7 @@
 // Object.setPrototypeOf(Player.prototype, personalbar.prototype)
 const dialog = document.getElementById("my-dialog");
 const openButton = document.querySelector(".main + button");
-const declineButton = document.getElementById("decline");
-const acceptButton = document.getElementById("accept");
+
 const myLibrary = [];
 const formEle = document.querySelector("form");
 const body = document.querySelector("body");
@@ -13,20 +12,24 @@ formEle.addEventListener("submit", getValues);
 // formEle.addEventListener("submit", checkAuthorInput);
 
 function getValues(event) {
+  event.preventDefault();
   let formData = {
     title: this.title.value,
     author: this.author.value,
     pages: this.pages.value,
-    haveRead: "no",
+    haveRead: "not",
   };
   const bookInput = new Book(
     this.title.value,
     this.author.value,
     this.pages.value,
-    this.haveRead.value,
+    formData.haveRead,
   );
-  addBookToLibrary(bookInput);
+  console.log(bookInput.id);
   console.log(myLibrary);
+
+  displayBooks("add", bookInput.id);
+
   // console.log(this.title.value);
   dialog.close();
   event.preventDefault();
@@ -45,24 +48,29 @@ function Book(title, author, pages, haveRead) {
   // };
 }
 
-function addBookToLibrary(book) {
-  // displayBooks();
-}
+function addBookToLibrary(book) {}
 const main = document.querySelector(".main");
 
 const tableEle = document.createElement("table");
 body.append(tableEle);
 
-function displayBooks(id) {
-  for (let i = 0; i < myLibrary.length; i++) {
-    if (id === myLibrary[i].id) {
-      tableEle.deleteRow(i + 1);
-      myLibrary.splice(i, 1);
+function displayBooks(fun, id) {
+  if (fun == "delete") {
+    for (let i = 0; i < myLibrary.length; i++) {
+      if (id === myLibrary[i].id) {
+        tableEle.deleteRow(i + 1); // first row is the extra row
+        myLibrary.splice(i, 1);
+      }
     }
+  } else if (fun == "add") {
+    console.log("here");
+    // console.log(myLibrary[-1]);
+    console.log(myLibrary);
+    let newRow = document.createElement("tr");
+    newRow.innerHTML = BookHtml(myLibrary[myLibrary.length - 1]);
+    tableEle.appendChild(newRow);
   }
 }
-
-formEle.addEventListener("submit", checkAuthorInput);
 
 function checkAuthorInput() {}
 
@@ -83,11 +91,21 @@ const book3 = new Book("3you can win", "shiv khera", 400, "not");
 const book4 = new Book("4history of phil2", "hill", "30", "yes");
 const book5 = new Book("5you can win", "shiv khera", 400, "not");
 
-addBookToLibrary(book1);
-addBookToLibrary(book2);
-addBookToLibrary(book3);
-addBookToLibrary(book4);
-addBookToLibrary(book5);
+// addBookToLibrary(book1);
+// addBookToLibrary(book2);
+// addBookToLibrary(book3);
+// addBookToLibrary(book4);
+// addBookToLibrary(book5);
+
+function BookHtml(book) {
+  return `<tr>
+      <td> ${book.title} </td>
+      <td data-id=${book.id}> ${book.author} </td>
+      <td> ${book.pages} </td>
+      <td> <button class="toggle"> ${book.haveRead} </button></td>
+      <td> <button class="dlt" data-id=${book.id}>delete</button> </td>
+     </tr>`;
+}
 
 tableEle.innerHTML = `<tr>
         <th>title</th>
@@ -96,13 +114,7 @@ tableEle.innerHTML = `<tr>
         <th>haveRead</th>
       </tr>`;
 myLibrary.forEach((book) => {
-  tableEle.innerHTML += `<tr>
-      <td> ${book.title} </td>
-      <td data-id=${book.id}> ${book.author} </td>
-      <td> ${book.pages} </td>
-      <td> <button class="toggle"> ${book.haveRead} </button></td>
-      <td> <button class="dlt" data-id=${book.id}>delete</button> </td>
-     </tr>`;
+  tableEle.innerHTML += BookHtml(book);
 });
 
 const buttons = document.querySelectorAll(".dlt");
@@ -112,7 +124,7 @@ buttons.forEach((btn) => {
   btn.addEventListener("click", function (e) {
     let id = e.target.dataset.id;
     // console.log(index);
-    displayBooks(id);
+    displayBooks("delete", id);
   });
 });
 
