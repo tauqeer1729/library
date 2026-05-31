@@ -25,11 +25,19 @@ function getValues(event) {
     this.pages.value,
     formData.haveRead,
   );
+  console.log("idhar dekh");
   console.log(bookInput.id);
   console.log(myLibrary);
 
   displayBooks("add", bookInput.id);
 
+  const dltBtn = document.getElementById(bookInput.id);
+  // console.log(dltBtn);
+  dltBtn.addEventListener("click", (e) => {
+    let id = e.target.dataset.id;
+    // console.log(index);
+    displayBooks("delete", id);
+  });
   // console.log(this.title.value);
   dialog.close();
   event.preventDefault();
@@ -103,7 +111,7 @@ function BookHtml(book) {
       <td data-id=${book.id}> ${book.author} </td>
       <td> ${book.pages} </td>
       <td> <button class="toggle"> ${book.haveRead} </button></td>
-      <td> <button class="dlt" data-id=${book.id}>delete</button> </td>
+      <td> <button class="dlt" id=${book.id} data-id=${book.id}>delete</button> </td>
      </tr>`;
 }
 
