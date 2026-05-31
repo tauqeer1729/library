@@ -31,8 +31,10 @@ function getValues(event) {
 
   displayBooks("add", bookInput.id);
 
-  const buttons = document.querySelectorAll(`[data-id]`);
-  const dltBtn = buttons[buttons.length - 1];
+  const deleteButtons = document.querySelectorAll(`.dlt[data-id]`);
+  console.log("im trying to see something here");
+  console.log(deleteButtons);
+  const dltBtn = deleteButtons[deleteButtons.length - 1];
   console.log(dltBtn);
   // const dltBtn = document.getElementById(bookInput.id); // unnecessary
   console.log(dltBtn);
@@ -42,6 +44,17 @@ function getValues(event) {
     displayBooks("delete", id);
   });
   console.log(this.title.value);
+
+  const toggleButtons = document.querySelectorAll(".toggle[data-id]");
+  // console.log(toggleButtons);
+  const toggleBtn = toggleButtons[toggleButtons.length - 1];
+  toggleBtn.addEventListener("click", function (e) {
+    const id = e.target.dataset.id;
+    const book = FindBookById(id);
+    // console.log(book);
+    book.toggleRead.bind(book)();
+    toggleBtn.innerHTML = book.haveRead;
+  });
   dialog.close();
   event.preventDefault();
 }
