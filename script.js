@@ -5,8 +5,12 @@ const declineButton = document.getElementById("decline");
 const acceptButton = document.getElementById("accept");
 const myLibrary = [];
 const formEle = document.querySelector("form");
+const body = document.querySelector("body");
+
+const author = document.getElementById("dom-author");
 
 formEle.addEventListener("submit", getValues);
+// formEle.addEventListener("submit", checkAuthorInput);
 
 function getValues(event) {
   let formData = {
@@ -15,12 +19,13 @@ function getValues(event) {
     pages: this.pages.value,
     haveRead: "no",
   };
-  addBookToLibrary(
-    formData.title,
-    formData.author,
-    formData.pages,
-    formData.haveRead,
+  const bookInput = new Book(
+    this.title.value,
+    this.author.value,
+    this.pages.value,
+    this.haveRead.value,
   );
+  addBookToLibrary(bookInput);
   console.log(myLibrary);
   // console.log(this.title.value);
   dialog.close();
@@ -33,36 +38,111 @@ function Book(title, author, pages, haveRead) {
   this.pages = pages;
   this.haveRead = haveRead;
   this.id = crypto.randomUUID();
+  myLibrary.push(this);
+  // this.changeReadStatus() =()=>{
+  //   console.log("clicked");
+  //   this.haveRead = !this.haveRead;
+  // };
 }
 
-function addBookToLibrary(title, author, pages, haveRead) {
-  let book = new Book(title, author, pages, haveRead);
-  myLibrary.push(book);
-  displayBooks();
+function addBookToLibrary(book) {
+  // displayBooks();
 }
 const main = document.querySelector(".main");
 
-const table = document.createElement("table");
-table.innerHTML = `<tr>
+const tableEle = document.createElement("table");
+body.append(tableEle);
+
+function displayBooks(id) {
+  for (let i = 0; i < myLibrary.length; i++) {
+    if (id === myLibrary[i].id) {
+      tableEle.deleteRow(i + 1);
+      myLibrary.splice(i, 1);
+    }
+  }
+}
+
+formEle.addEventListener("submit", checkAuthorInput);
+
+function checkAuthorInput() {}
+
+// Book.prototype.changeReadStatus = (book) => {
+//   console.log("clicked");
+//   if(!book|| book.haveRead==false){
+//     book.haveRead=true;
+//   }
+//   else{
+//     book.haveRead=false;
+//   }
+//   return book.haveRead;
+// };
+
+const book1 = new Book("1history of phil", "will", "20", "not");
+const book2 = new Book("2history of phil2", "hill", "30", "yes");
+const book3 = new Book("3you can win", "shiv khera", 400, "not");
+const book4 = new Book("4history of phil2", "hill", "30", "yes");
+const book5 = new Book("5you can win", "shiv khera", 400, "not");
+
+addBookToLibrary(book1);
+addBookToLibrary(book2);
+addBookToLibrary(book3);
+addBookToLibrary(book4);
+addBookToLibrary(book5);
+
+tableEle.innerHTML = `<tr>
         <th>title</th>
         <th>author</th>
         <th>pages</th>
         <th>haveRead</th>
       </tr>`;
-function displayBooks() {
-  let last = myLibrary.length - 1;
-  table.innerHTML += `<tr>
-      <td> ${myLibrary[last]["title"]} </td>
-      <td> ${myLibrary[last]["author"]} </td>
-      <td> ${myLibrary[last]["pages"]} </td>
-      <td> ${myLibrary[last]["haveRead"]} </td>
+myLibrary.forEach((book) => {
+  tableEle.innerHTML += `<tr>
+      <td> ${book.title} </td>
+      <td data-id=${book.id}> ${book.author} </td>
+      <td> ${book.pages} </td>
+      <td> <button class="toggle"> ${book.haveRead} </button></td>
+      <td> <button class="dlt" data-id=${book.id}>delete</button> </td>
      </tr>`;
+});
 
-  main.appendChild(table);
-}
+const buttons = document.querySelectorAll(".dlt");
+console.log(buttons);
 
-addBookToLibrary("history of phil", "will", "20", "no");
-addBookToLibrary("history of phil2", "hill", "30", "yes");
-addBookToLibrary("you can win", "shiv khera", 400, "no");
+buttons.forEach((btn) => {
+  btn.addEventListener("click", function (e) {
+    let id = e.target.dataset.id;
+    // console.log(index);
+    displayBooks(id);
+  });
+});
 
-console.log(myLibrary[1]["title"]);
+// function dltByClick(e) {
+//   console.log(e.target.dataset.id);
+//   dltBookById(e.target.dataset.id);
+//   console.log(myLibrary);
+//   displayBooks();
+// }
+// function dltBookById(id) {
+//   for (let i = 0; i < myLibrary.length; i++) {
+//     if (id === myLibrary[i].id) {
+//       myLibrary.splice(i, 1);
+//       // console.log(myLibrary);
+//     }
+//   }
+// }
+
+// dltBookById(myLibrary[0].id);
+// dltBookById(myLibrary[0].id);
+
+const readButtons = document.querySelectorAll(".toggle");
+console.log(readButtons);
+readButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    btn.innerHTML = btn.innerHTML == "yes" ? "not" : "yes";
+    btn.innerHTML == "read"
+      ? btn.classList.add("read")
+      : btn.classList.remove("read");
+  });
+});
+
+console.log(myLibrary);

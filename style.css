@@ -1,9 +1,19 @@
-body{
-    /* display: flex; */
+body {
+  /* display: flex; */
 }
 
 th,
 td {
   border: 1px solid rgb(160 160 160);
   padding: 8px 10px;
+}
+
+.dlt {
+  color: white;
+  background-color: red;
+  cursor: pointer;
+}
+
+.read {
+  background-color: green;
 }
